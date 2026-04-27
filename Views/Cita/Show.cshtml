@@ -1,0 +1,77 @@
+﻿@model SimuVeterianaria.DTO.CitaDTO.CitaResponseDTO
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                @{
+                    var badgeClass = Model.Estado switch
+                    {
+                        "Programada" => "bg-primary",
+                        "Atendida" => "bg-success",
+                        "Cancelada" => "bg-danger",
+                        _ => "bg-secondary"
+                    };
+                }
+
+                <p>
+                    <strong>Mascota:</strong> @Model.NombreMascota
+                </p>
+
+                <p>
+                    <strong>Veterinario:</strong> @Model.NombreVeterinario
+                </p>
+
+                <p>
+                    <strong>Fecha inicio:</strong> @Model.FechaInicio.ToString("dd/MM/yyyy HH:mm")
+                </p>
+
+                <p>
+                    <strong>Fecha fin:</strong> @Model.FechaFin.ToString("dd/MM/yyyy HH:mm")
+                </p>
+
+                <p>
+                    <strong>Estado:</strong>
+                    <span class="badge @badgeClass">
+                        @Model.Estado
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Fecha de creación:</strong>
+                    @Model.CreatedAt.ToString("dd/MM/yyyy")
+                </p>
+
+                <a class="btn btn-secondary btn-sm"
+                   asp-action="Index">
+                    Volver
+                </a>
+
+                @if (Model.Estado == "Programada")
+                {
+                    <a class="btn btn-warning btn-sm"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id">
+                        Editar
+                    </a>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

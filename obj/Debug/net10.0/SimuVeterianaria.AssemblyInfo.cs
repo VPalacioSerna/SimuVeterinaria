@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SimuVeterianaria")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a17ac5ed0c9646148b1e8d485b8eb29949a8e46")]
 [assembly: System.Reflection.AssemblyProductAttribute("SimuVeterianaria")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SimuVeterianaria")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

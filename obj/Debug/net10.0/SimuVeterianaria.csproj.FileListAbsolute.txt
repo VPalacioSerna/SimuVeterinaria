@@ -185,3 +185,4 @@ C:\Users\Valen\Desktop\SimuVeterianaria\obj\Debug\net10.0\refint\SimuVeterianari
 C:\Users\Valen\Desktop\SimuVeterianaria\obj\Debug\net10.0\SimuVeterianaria.pdb
 C:\Users\Valen\Desktop\SimuVeterianaria\obj\Debug\net10.0\SimuVeterianaria.genruntimeconfig.cache
 C:\Users\Valen\Desktop\SimuVeterianaria\obj\Debug\net10.0\ref\SimuVeterianaria.dll
+C:\Users\Valen\Desktop\SimuVeterianaria\obj\Debug\net10.0\SimuVeterianaria.sourcelink.json

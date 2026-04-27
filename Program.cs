@@ -13,6 +13,7 @@ builder.Services.AddScoped<IPropietarioService, PropietarioService>();
 builder.Services.AddScoped<IMascotaService, MascotaService>();
 builder.Services.AddScoped<IVeterinarioService, VeterinarioService>();
 builder.Services.AddScoped<IHorarioAtencionService, HorarioAtencionService>();
+builder.Services.AddScoped<ICitaService, CitaService>();
 
 //cadena de conexión
 builder.Services.AddDbContext<AppDbContext>(options =>

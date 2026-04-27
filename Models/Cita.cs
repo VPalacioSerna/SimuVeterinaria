@@ -22,7 +22,6 @@ public class Cita
   public DateTime FechaFin { get; set; }
 
   [Required]
-  [MaxLength(30)]
   public EstadoCita Estado { get; set; }
 
   public DateTime CreatedAt { get; set; }
@@ -39,3 +38,6 @@ public class Cita
   public ICollection<Notificacion> Notificaciones { get; set; } = new List<Notificacion>();
   public ICollection<Tratamiento> Tratamientos { get; set; } = new List<Tratamiento>();
 }
+
+
+
