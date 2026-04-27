@@ -1,0 +1,84 @@
+@model IEnumerable<SimuVeterianaria.DTO.MascotaDTO.MascotaResponseDTO>  
+  
+<div class="row">  
+	<div class="col-md-12">  
+		<div class="card">  
+			<div class="card-body">  
+			  
+				@if (TempData["Success"] != null)  
+				{  
+					<div class="alert alert-success">  
+						@TempData["Success"]  
+					</div>  
+				}  
+				  
+				@if (TempData["Error"] != null)  
+				{  
+					<div class="alert alert-danger">  
+						@TempData["Error"]  
+					</div>  
+				}  
+				  
+				<a asp-action="Create" class="btn btn-primary mb-3">  
+					Crear nuevo  
+				</a>  
+			  
+				<div class="table-responsive">  
+					<table class="table table-sm table-striped table-hover">  
+						<thead>  
+							<tr>  
+								<th>Nombre</th>  
+								<th>Especie</th>  
+								<th>Raza</th>  
+								<th>Edad</th>  
+								<th>Peso</th>  
+								<th>Nombre del Propietario</th>  
+								<th>Acciones</th>  
+							</tr>  
+						</thead>  
+					  
+						<tbody>  
+							@foreach (var item in Model)  
+							{  
+								<tr>  
+									<td>@item.Nombre</td>  
+									<td>@item.Especie</td>  
+									<td>@item.Raza</td>  
+									<td>@item.Edad</td>
+									<td>@item.Peso</td> 
+									<td>@item.NombrePropietario</td>
+									<td>  
+										<form asp-action="Delete"  
+										asp-route-id="@item.Id"  
+										method="post"  
+										class="d-inline">  
+										  
+											<a asp-action="Show"  
+											asp-route-id="@item.Id"  
+											class="btn btn-sm btn-info">  
+											Detalles  
+											</a>  
+											  
+											<a asp-action="Edit"  
+											asp-route-id="@item.Id"  
+											class="btn btn-sm btn-warning">  
+											Editar  
+											</a>  
+											  
+											<button type="submit"  
+											class="btn btn-sm btn-danger">  
+											Eliminar  
+											</button>  
+										  
+										</form>  
+									</td>  
+								</tr>  
+							}  
+						</tbody>  
+					</table>  
+				</div>  
+			  
+			</div>  
+		</div>  
+	</div>  
+</div>

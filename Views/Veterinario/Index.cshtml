@@ -1,0 +1,104 @@
+@model IEnumerable<SimuVeterianaria.DTO.VeterinarioDTO.VeterinarioResponseDTO>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <a asp-action="Create" class="btn btn-primary mb-3">
+                    Crear veterinario
+                </a>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Especialidad</th>
+                                <th>Horarios</th>
+                                <th>Fecha de creación</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Nombre</td>
+
+                                    <td>@item.Especialidad</td>
+
+                                    <td>
+                                        @if (item.Horarios != null && item.Horarios.Any())
+                                        {
+                                            <span class="badge bg-success">
+                                                @item.Horarios.Count horario(s)
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Sin horarios
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+
+                                    <td>
+                                        <form asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              class="d-inline">
+
+                                            <a asp-action="Show"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-info">
+                                                Detalles
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-warning">
+                                                Editar
+                                            </a>
+                                            
+                                            <a asp-controller="HorarioAtencion"
+                                               asp-action="Create"
+                                               asp-route-veterinarioId="@item.Id"
+                                               class="btn btn-sm btn-primary">
+                                                Agregar horario
+                                            </a>
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger">
+                                                Eliminar
+                                            </button>
+
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

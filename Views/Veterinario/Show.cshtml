@@ -1,0 +1,113 @@
+@model SimuVeterianaria.DTO.VeterinarioDTO.VeterinarioResponseDTO
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <p><strong>Nombre:</strong> @Model.Nombre</p>
+
+                <p><strong>Especialidad:</strong> @Model.Especialidad</p>
+
+                <p>
+                    <strong>Fecha de creación:</strong>
+                    @Model.CreatedAt.ToString("dd/MM/yyyy")
+                </p>
+
+                <div class="d-flex gap-2 mb-3">
+                    <a class="btn btn-secondary btn-sm"
+                       asp-action="Index">
+                        Volver
+                    </a>
+
+                    <a class="btn btn-warning btn-sm"
+                       asp-action="Edit"
+                       asp-route-id="@Model.Id">
+                        Editar
+                    </a>
+
+                    <a class="btn btn-primary btn-sm"
+                       asp-controller="HorarioAtencion"
+                       asp-action="Create"
+                       asp-route-veterinarioId="@Model.Id">
+                        Agregar horario
+                    </a>
+                </div>
+
+                <hr />
+
+                <h5>Horarios de atención</h5>
+
+                @if (Model.Horarios != null && Model.Horarios.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Día</th>
+                                    <th>Hora inicio</th>
+                                    <th>Hora fin</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var horario in Model.Horarios)
+                                {
+                                    <tr>
+                                        <td>@horario.Dia</td>
+                                        <td>@horario.HoraInicio</td>
+                                        <td>@horario.HoraFin</td>
+                                        <td>
+                                            <form asp-controller="HorarioAtencion"
+                                                  asp-action="Delete"
+                                                  asp-route-id="@horario.Id"
+                                                  asp-route-veterinarioId="@Model.Id"
+                                                  method="post"
+                                                  class="d-inline">
+
+                                                <a asp-controller="HorarioAtencion"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@horario.Id"
+                                                   class="btn btn-sm btn-warning">
+                                                    Editar
+                                                </a>
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-danger">
+                                                    Eliminar
+                                                </button>
+
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <span class="badge bg-danger">
+                        Este veterinario no tiene horarios registrados
+                    </span>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

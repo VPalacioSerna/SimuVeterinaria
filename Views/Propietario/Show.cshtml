@@ -1,0 +1,54 @@
+@model SimuVeterianaria.DTO.PropietarioDTO.PropietarioResponseDTO
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+                <h2 class="h4 fw-bold mb-1">
+                    Detalles del propietario
+                </h2>
+                <p>
+                    <strong>Nombre:</strong> @Model.Nombre
+                </p>
+                <p>
+                    <strong>Documento:</strong> @Model.Documento
+                </p>
+                <p>
+                    <strong>Telefono:</strong> @Model.Telefono
+                </p>
+                <p>
+                    <strong>Email:</strong> @Model.Email
+                </p>
+                <p>
+                    <strong>Fecha de creación:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy")
+                </p>
+
+                <a class="btn btn-secondary btn-sm"
+                   asp-action="Index">
+                    Volver
+                </a>
+
+                <a class="btn btn-warning btn-sm"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Id">
+                    Editar
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
